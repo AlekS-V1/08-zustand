@@ -1,5 +1,16 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+dependencies:
+-@tanstack/react-query: 5.90.2,
+-axios: 1.12.2,
+-modern-normalize: 3.0.1,
+-next: 15.5.4,
+-react: 19.1.0,
+-react-dom: 19.1.0,
+-react-paginate: 8.3.0,
+-use-debounce: 10.0.6,
+-yup: 1.7.1
+
 ## Getting Started
 
 First, run the development server:
