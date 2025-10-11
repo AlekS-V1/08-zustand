@@ -15,7 +15,7 @@ const staticTags: NoteTag[] = [
 const NotesSidebar = async () => {
   return (
     <>
-      <Link type="button" href={'/notes/action/create'}>
+      <Link className={css.menuLink} href={'/notes/action/create'}>
         Create note +
       </Link>
       <ul className={css.menuList}>
