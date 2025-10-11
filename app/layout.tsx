@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: 'Note Hub',
     description:
       'NoteHub is a simple and efficient application designed for managing personal notes.',
-    url: 'https://notehub.com/',
+    url: 'https://08-zustand-six-opal.vercel.app/',
     images: [
       {
         url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',

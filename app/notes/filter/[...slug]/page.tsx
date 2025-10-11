@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props) {
     openGraph: {
       title: `Category: ${tag}`,
       description: `NoteHub list of notes for a category ${tag}`,
-      url: `https://notehub.com/notes/filter/${tag}`,
+      url: `https://08-zustand-six-opal.vercel.app/notes/filter/${tag}`,
       images: [
         {
           url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
