@@ -31,9 +31,9 @@ const NotesClient = ({ tag }: { tag?: string }) => {
   }, 300);
 
   // Стан для керування модалкою
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
+  // const [isModalOpen, setIsModalOpen] = useState(false);
+  // const openModal = () => setIsModalOpen(true);
+  // const closeModal = () => setIsModalOpen(false);
 
   return (
     <div className={css.app}>
@@ -48,16 +48,16 @@ const NotesClient = ({ tag }: { tag?: string }) => {
               setCurrentPage={setCurrentPage}
             />
           )}
-        <button className={css.button} onClick={openModal}>
+        {/* <button className={css.button} onClick={openModal}>
           Create note +
-        </button>
+        </button> */}
       </div>
       {notes && <NoteList notes={notes} />}
-      {isModalOpen && (
+      {/* {isModalOpen && (
         <Modal onClose={closeModal}>
           <NoteForm onClose={closeModal} />
         </Modal>
-      )}
+      )} */}
     </div>
   );
 };

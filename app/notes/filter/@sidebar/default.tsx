@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import css from './SidebarNotes.module.css';
 import { NoteTag } from '@/types/note';
+// import CreateNote from '../../action/create/page';
 
 const staticTags: NoteTag[] = [
   'All',
@@ -13,16 +14,21 @@ const staticTags: NoteTag[] = [
 
 const NotesSidebar = async () => {
   return (
-    <ul className={css.menuList}>
-      {Array.isArray(staticTags) &&
-        staticTags.map((tag) => (
-          <li key={tag} className={css.menuItem}>
-            <Link href={`/notes/filter/${tag}`} className={css.menuLink}>
-              {tag}
-            </Link>
-          </li>
-        ))}
-    </ul>
+    <>
+      <Link type="button" href={'/notes/action/create'}>
+        Create note +
+      </Link>
+      <ul className={css.menuList}>
+        {Array.isArray(staticTags) &&
+          staticTags.map((tag) => (
+            <li key={tag} className={css.menuItem}>
+              <Link href={`/notes/filter/${tag}`} className={css.menuLink}>
+                {tag}
+              </Link>
+            </li>
+          ))}
+      </ul>
+    </>
   );
 };
 

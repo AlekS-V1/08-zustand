@@ -16,12 +16,36 @@ const staticTags: NoteTag[] = [
   'Meeting',
   'Shopping',
 ];
-
-const NotesPage = async ({
-  params,
-}: {
+type Props = {
   params: Promise<{ slug: string[] }>;
-}) => {
+};
+
+export async function generateMetadata({ params }: Props) {
+  const resolvedParams = await params;
+  const tag = resolvedParams.slug?.[0] ?? 'All';
+
+  const isValidTag = tag === 'All' || staticTags.includes(tag as NoteTag);
+  if (!isValidTag) notFound();
+  return {
+    title: `Category: ${tag}`,
+    description: `List of notes for a category ${tag}`,
+    openGraph: {
+      title: `Category: ${tag}`,
+      description: `NoteHub list of notes for a category ${tag}`,
+      url: `https://notehub.com/notes/filter/${tag}`,
+      images: [
+        {
+          url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'NoteHub',
+        },
+      ],
+    },
+  };
+}
+
+const NotesPage = async ({ params }: Props) => {
   const resolvedParams = await params;
   const tag = resolvedParams.slug?.[0] ?? 'All';
 
