@@ -7,9 +7,8 @@ import SearchBox from '@/components/SearchBox/SearchBox';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
-// import Modal from '@/components/Modal/Modal';
-// import NoteForm from '@/components/NoteForm/NoteForm';
 import css from './Notes.module.css';
+import Link from 'next/link';
 
 const NotesClient = ({ tag }: { tag?: string }) => {
   // Стан для зберігання поточної сторінки
@@ -29,12 +28,6 @@ const NotesClient = ({ tag }: { tag?: string }) => {
     setSearchQuery(val);
     setCurrentPage(1);
   }, 300);
-
-  // Стан для керування модалкою
-  // const [isModalOpen, setIsModalOpen] = useState(false);
-  // const openModal = () => setIsModalOpen(true);
-  // const closeModal = () => setIsModalOpen(false);
-
   return (
     <div className={css.app}>
       <div className={css.toolbar}>
@@ -48,16 +41,11 @@ const NotesClient = ({ tag }: { tag?: string }) => {
               setCurrentPage={setCurrentPage}
             />
           )}
-        {/* <button className={css.button} onClick={openModal}>
+        <Link className={css.link} href={'/notes/action/create'}>
           Create note +
-        </button> */}
+        </Link>
       </div>
       {notes && <NoteList notes={notes} />}
-      {/* {isModalOpen && (
-        <Modal onClose={closeModal}>
-          <NoteForm onClose={closeModal} />
-        </Modal>
-      )} */}
     </div>
   );
 };
