@@ -1,5 +1,5 @@
 'use client';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import css from './NoteForm.module.css';
 import { createNote } from '@/lib/api';
 import type { NewFormNote } from '@/types/note';
@@ -18,6 +18,7 @@ const staticTags: NoteTag[] = [
 
 export default function NoteForm() {
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const { draft, setDraft, clearDraft } = useNoteDraftStore();
 
@@ -42,6 +43,7 @@ export default function NoteForm() {
     onSuccess: () => {
       clearDraft();
       router.push('/notes/filter/All');
+      queryClient.invalidateQueries({ queryKey: ['notes'] });
     },
   });
   const handleSubmit = (formData: FormData) => {
@@ -49,9 +51,7 @@ export default function NoteForm() {
     const content = formData.get('content')?.toString() ?? '';
     const tag = formData.get('tag') as NoteTag;
     const values: NewFormNote = { title, content, tag };
-    // const values = Object.fromEntries(formData) as unknown as NewFormNote;
     mutate(values);
-    router.push('/notes/filter/All');
   };
   const handleCancel = () => router.back();
 
@@ -65,7 +65,7 @@ export default function NoteForm() {
           type="text"
           name="title"
           className={css.input}
-          defaultValue={draft?.title}
+          value={draft?.title}
           onChange={handleChange}
         />
       </div>
@@ -77,7 +77,7 @@ export default function NoteForm() {
           name="content"
           rows={8}
           className={css.textarea}
-          defaultValue={draft?.content}
+          value={draft?.content}
           onChange={handleChange}
         />
       </div>

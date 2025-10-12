@@ -20,7 +20,7 @@ const NotesClient = ({ tag }: { tag?: string }) => {
     queryKey: ['notes', searchQuery, currentPage, perPage, tag],
     queryFn: () => fetchNotes(searchQuery, currentPage, perPage, tag),
     placeholderData: keepPreviousData,
-    refetchOnMount: false,
+    refetchOnMount: true,
   });
   const { notes = [], totalPages } = data || {};
 
