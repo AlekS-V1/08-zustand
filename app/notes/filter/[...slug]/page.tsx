@@ -7,6 +7,7 @@ import NotesClient from './Notes.client';
 import { fetchNotes } from '@/lib/api';
 import { NoteTag } from '@/types/note';
 import { notFound } from 'next/navigation';
+import { Metadata } from 'next';
 
 const staticTags: NoteTag[] = [
   'All',
@@ -20,7 +21,7 @@ type Props = {
   params: Promise<{ slug: string[] }>;
 };
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolvedParams = await params;
   const tag = resolvedParams.slug?.[0] ?? 'All';
 
